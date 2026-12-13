@@ -512,6 +512,29 @@ export function MarketplaceApp({ initialData }: MarketplaceAppProps) {
                 </button>
               );
             })}
+            {userEmail ? (
+              <button
+                onClick={() => {
+                  handleSignOut();
+                  setMobileMenuOpen(false);
+                }}
+                className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-rose-600 hover:bg-rose-50"
+              >
+                <LogOut className="w-4 h-4" />
+                <span className="truncate">Sign Out ({userEmail})</span>
+              </button>
+            ) : (
+              <button
+                onClick={() => {
+                  setAuthModalOpen(true);
+                  setMobileMenuOpen(false);
+                }}
+                className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-[#0F5132] hover:bg-emerald-50"
+              >
+                <LogIn className="w-4 h-4" />
+                <span>Sign In</span>
+              </button>
+            )}
           </div>
         )}
       </header>
