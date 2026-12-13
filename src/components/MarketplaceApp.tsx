@@ -380,7 +380,7 @@ export function MarketplaceApp({ initialData }: MarketplaceAppProps) {
                 <span className="font-extrabold text-base sm:text-lg tracking-tight text-[#0F5132]">
                   SJ PROPERTIES
                 </span>
-                <span className="text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded">
+                <span className="hidden sm:inline text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded">
                   GROUP
                 </span>
               </div>
@@ -463,7 +463,8 @@ export function MarketplaceApp({ initialData }: MarketplaceAppProps) {
               className="flex items-center gap-1.5 px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-[#D97706] to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all cursor-pointer whitespace-nowrap"
             >
               <PlusCircle className="w-4 h-4" />
-              <span>Post Property</span>
+              <span className="sm:hidden">Post</span>
+              <span className="hidden sm:inline">Post Property</span>
               <span className="hidden sm:inline bg-white/20 text-[10px] uppercase px-1.5 py-0.5 rounded font-extrabold">
                 FREE
               </span>
@@ -767,7 +768,7 @@ export function MarketplaceApp({ initialData }: MarketplaceAppProps) {
       <footer className="bg-[#093621] text-emerald-100 border-t border-emerald-900 mt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="space-y-3">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Building2 className="w-6 h-6 text-[#FBBF24]" />
               <span className="font-extrabold text-lg text-white">
                 SJ PROPERTIES GROUP
@@ -1054,7 +1055,7 @@ function MarketplaceHome({
               className="bg-white rounded-2xl p-4 shadow-md border border-slate-200/80 hover:border-[#0F5132] hover:shadow-lg transition text-left flex items-center justify-between group cursor-pointer"
             >
               <div>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <MapPin className="w-4 h-4 text-[#D97706]" />
                   <h3 className="font-extrabold text-slate-900 group-hover:text-[#0F5132]">
                     {hub.name}
@@ -1269,7 +1270,7 @@ function PropertyCard({
         </div>
       </div>
 
-      <div className="px-4 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2">
+      <div className="px-4 py-3 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-1.5">
           <button
             onClick={onToggleWishlist}
@@ -2843,7 +2844,7 @@ function UnifiedDashboards({
                       {p.district} • {formatINR(p.priceINR)}
                     </div>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <button
                       onClick={() => onOpenProperty(p)}
                       className="px-3 py-1.5 rounded-lg bg-emerald-50 text-[#0F5132] text-xs font-bold cursor-pointer"
@@ -3482,7 +3483,7 @@ function PropertyDetailModal({
             </div>
           )}
 
-          <div className="flex items-center justify-between pt-2 border-t border-slate-200">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200">
             <div className="flex items-center gap-3">
               <button
                 onClick={onToggleWishlist}
@@ -3501,7 +3502,7 @@ function PropertyDetailModal({
               </button>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <a
                 href={`tel:${property.sellerPhone}`}
                 className="px-4 py-3 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-[#0F5132] font-bold text-sm flex items-center gap-1.5 transition"
