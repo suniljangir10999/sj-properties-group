@@ -316,7 +316,7 @@ export function MarketplaceApp({ initialData }: MarketplaceAppProps) {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-800 font-sans flex flex-col">
+    <div className="min-h-screen bg-[#F8FAFC] text-slate-800 font-sans flex flex-col overflow-x-hidden">
       {toast && (
         <div className="fixed bottom-5 right-5 z-50 max-w-md animate-bounce">
           <div
@@ -384,7 +384,7 @@ export function MarketplaceApp({ initialData }: MarketplaceAppProps) {
                   GROUP
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500 font-medium -mt-0.5">
+              <p className="hidden sm:block text-[11px] text-slate-500 font-medium -mt-0.5">
                 Rajasthan Real Estate Marketplace
               </p>
             </div>
@@ -460,7 +460,7 @@ export function MarketplaceApp({ initialData }: MarketplaceAppProps) {
 
             <button
               onClick={() => setActiveTab("post")}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#D97706] to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white text-sm font-bold shadow-md hover:shadow-lg transition-all cursor-pointer"
+              className="flex items-center gap-1.5 px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-[#D97706] to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all cursor-pointer whitespace-nowrap"
             >
               <PlusCircle className="w-4 h-4" />
               <span>Post Property</span>
@@ -2044,7 +2044,7 @@ function PostPropertyWizard({
                 </label>
               </div>
 
-              <div className="flex justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <button
                   type="button"
                   onClick={() => setStep(1)}
@@ -2234,7 +2234,7 @@ function PostPropertyWizard({
                 />
               </div>
 
-              <div className="flex justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <button
                   type="button"
                   onClick={() => setStep(3)}
@@ -2359,7 +2359,7 @@ function PostPropertyWizard({
                 </span>
               </label>
 
-              <div className="flex justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <button
                   type="button"
                   onClick={() => setStep(3)}
@@ -3106,7 +3106,26 @@ function UnifiedDashboards({
                 <tbody className="divide-y divide-slate-100">
                   {enquiries.map((enq: Enquiry) => (
                     <tr key={enq.id}>
-                      <td className="py-2.5 font-bold text-[#0F5132]">{enq.id}</td>
+                      <td className="py-2.5 font-bold text-[#0F5132]">
+                        <button
+                          onClick={() => {
+                            const matched = properties.find(
+                              (p: Property) => p.id === enq.propertyId
+                            );
+                            if (matched) {
+                              onOpenProperty(matched);
+                            } else {
+                              showToast(
+                                "Property not found or was deleted",
+                                "warning"
+                              );
+                            }
+                          }}
+                          className="hover:underline cursor-pointer"
+                        >
+                          {enq.id}
+                        </button>
+                      </td>
                       <td className="py-2.5">
                         <div className="font-bold">{enq.buyerName}</div>
                         <div className="text-slate-500">{enq.buyerPhone}</div>
