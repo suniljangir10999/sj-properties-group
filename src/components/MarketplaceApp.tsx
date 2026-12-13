@@ -346,18 +346,6 @@ export function MarketplaceApp({ initialData }: MarketplaceAppProps) {
             </span>
           </div>
           <div className="flex items-center gap-3">
-            <span
-              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold ${
-                initialData.isSupabaseConnected
-                  ? "bg-emerald-500/20 text-emerald-300"
-                  : "bg-amber-500/20 text-amber-200"
-              }`}
-            >
-              <Database className="w-3 h-3" />
-              {initialData.isSupabaseConnected
-                ? "Supabase Connected"
-                : "Demo Seed Mode (.env.local)"}
-            </span>
             <span className="text-amber-300 font-medium hidden md:inline">
               Transparent 1% Commission Policy
             </span>
