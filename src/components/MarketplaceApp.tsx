@@ -16,6 +16,7 @@ import {
   X,
   SlidersHorizontal,
   Eye,
+  EyeOff,
   AlertTriangle,
   Sparkles,
   Landmark,
@@ -2719,6 +2720,7 @@ function UnifiedDashboards({
   const [profilePhone, setProfilePhone] = useState("");
   const [profileEmail, setProfileEmail] = useState(userEmail || "");
   const [profilePassword, setProfilePassword] = useState("");
+  const [showProfilePassword, setShowProfilePassword] = useState(false);
   const [savingProfile, setSavingProfile] = useState(false);
 
   useEffect(() => {
@@ -2936,14 +2938,27 @@ function UnifiedDashboards({
                 <label className="block text-xs font-bold text-slate-700 mb-1">
                   New Password (leave blank to keep current)
                 </label>
-                <input
-                  type="password"
-                  minLength={6}
-                  placeholder="Min 6 characters"
-                  value={profilePassword}
-                  onChange={(e) => setProfilePassword(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
-                />
+                <div className="relative">
+                  <input
+                    type={showProfilePassword ? "text" : "password"}
+                    minLength={6}
+                    placeholder="Min 6 characters"
+                    value={profilePassword}
+                    onChange={(e) => setProfilePassword(e.target.value)}
+                    className="w-full rounded-xl border border-slate-300 px-3 pr-10 py-2 text-sm"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowProfilePassword((v) => !v)}
+                    className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-700 cursor-pointer"
+                  >
+                    {showProfilePassword ? (
+                      <EyeOff className="w-4 h-4" />
+                    ) : (
+                      <Eye className="w-4 h-4" />
+                    )}
+                  </button>
+                </div>
               </div>
               <div className="flex justify-end gap-2 pt-2">
                 <button
