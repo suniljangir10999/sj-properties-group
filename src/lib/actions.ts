@@ -474,20 +474,30 @@ export async function getUserProfileAction(email: string) {
 
 export async function updateUserProfileAction(payload: {
   email: string;
+  newEmail?: string;
   fullName: string;
   phone: string;
+  newPassword?: string;
 }) {
   const supabase = await createServerSupabaseClient();
-  if (!supabase) return { ok: true };
+  const targetEmail = (payload.newEmail || payload.email).trim().toLowerCase();
+  if (!supabase) return { ok: true, email: targetEmail };
+
+  const updates: Record<string, string> = {
+    full_name: payload.fullName.trim(),
+    phone: payload.phone.trim(),
+    email: targetEmail,
+  };
+
+  if (payload.newPassword && payload.newPassword.trim().length >= 6) {
+    updates.password_hash = hashPassword(payload.newPassword.trim());
+  }
 
   const { error } = await supabase
     .from("app_users")
-    .update({
-      full_name: payload.fullName.trim(),
-      phone: payload.phone.trim(),
-    })
+    .update(updates)
     .eq("email", payload.email.trim().toLowerCase());
 
   if (error) return { ok: false, error: error.message };
-  return { ok: true };
+  return { ok: true, email: targetEmail };
 }

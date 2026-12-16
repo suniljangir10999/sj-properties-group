@@ -593,6 +593,17 @@ export function MarketplaceApp({ initialData }: MarketplaceAppProps) {
         {activeTab === "post" && (
           <PostPropertyWizard
             userEmail={userEmail}
+            onEmailUpdated={(newEmail: string) => {
+              setUserEmail(newEmail);
+              try {
+                const saved = localStorage.getItem("sj_user");
+                const parsed = saved ? JSON.parse(saved) : {};
+                localStorage.setItem(
+                  "sj_user",
+                  JSON.stringify({ ...parsed, email: newEmail })
+                );
+              } catch {}
+            }}
             onAutoLogin={(email) => {
               setUserEmail(email);
               setUserRole("seller");
@@ -669,6 +680,17 @@ export function MarketplaceApp({ initialData }: MarketplaceAppProps) {
             setRole={setDashboardRole}
             lockedRole={userRole}
             userEmail={userEmail}
+            onEmailUpdated={(newEmail: string) => {
+              setUserEmail(newEmail);
+              try {
+                const saved = localStorage.getItem("sj_user");
+                const parsed = saved ? JSON.parse(saved) : {};
+                localStorage.setItem(
+                  "sj_user",
+                  JSON.stringify({ ...parsed, email: newEmail })
+                );
+              } catch {}
+            }}
             properties={properties}
             setProperties={setProperties}
             wishlist={wishlist}
@@ -2679,6 +2701,7 @@ function UnifiedDashboards({
   setRole,
   lockedRole,
   userEmail,
+  onEmailUpdated,
   properties,
   setProperties,
   wishlist,
@@ -2701,12 +2724,16 @@ function UnifiedDashboards({
   const [editLocality, setEditLocality] = useState("");
   const [editDesc, setEditDesc] = useState("");
 
+  const [profileModalOpen, setProfileModalOpen] = useState(false);
   const [profileName, setProfileName] = useState("");
   const [profilePhone, setProfilePhone] = useState("");
+  const [profileEmail, setProfileEmail] = useState(userEmail || "");
+  const [profilePassword, setProfilePassword] = useState("");
   const [savingProfile, setSavingProfile] = useState(false);
 
   useEffect(() => {
     if (!userEmail) return;
+    setProfileEmail(userEmail);
     getUserProfileAction(userEmail).then((p) => {
       setProfileName(p.fullName);
       setProfilePhone(p.phone);
@@ -2719,12 +2746,19 @@ function UnifiedDashboards({
     setSavingProfile(true);
     const res = await updateUserProfileAction({
       email: userEmail,
+      newEmail: profileEmail,
       fullName: profileName,
       phone: profilePhone,
+      newPassword: profilePassword || undefined,
     });
     setSavingProfile(false);
     if (res.ok) {
-      showToast("Profile updated!", "success");
+      if (res.email && res.email !== userEmail && onEmailUpdated) {
+        onEmailUpdated(res.email);
+      }
+      setProfilePassword("");
+      setProfileModalOpen(false);
+      showToast("Profile & password updated!", "success");
     } else {
       showToast(`Failed to update profile: ${res.error}`, "warning");
     }
@@ -2841,54 +2875,105 @@ function UnifiedDashboards({
             ))}
           </div>
         ) : (
-          <span className="px-4 py-2 rounded-xl bg-[#0F5132] text-white text-xs font-extrabold uppercase">
-            {lockedRole} Dashboard
-          </span>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setProfileModalOpen(true)}
+              className="px-4 py-2 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-extrabold hover:bg-amber-100 cursor-pointer"
+            >
+              Profile Update
+            </button>
+            <span className="px-4 py-2 rounded-xl bg-[#0F5132] text-white text-xs font-extrabold uppercase">
+              {lockedRole} Dashboard
+            </span>
+          </div>
         )}
       </div>
 
-      {userEmail && (
-        <form
-          onSubmit={handleSaveProfile}
-          className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm grid grid-cols-1 sm:grid-cols-4 gap-3 items-end"
-        >
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
-              My Full Name
-            </label>
-            <input
-              type="text"
-              required
-              placeholder="Enter your name"
-              value={profileName}
-              onChange={(e) => setProfileName(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
-            />
+      {profileModalOpen && userEmail && (
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="font-extrabold text-lg text-[#0F5132]">
+                Update Profile & Password
+              </h3>
+              <button
+                onClick={() => setProfileModalOpen(false)}
+                className="p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <form onSubmit={handleSaveProfile} className="space-y-3.5">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  Full Name *
+                </label>
+                <input
+                  type="text"
+                  required
+                  placeholder="Enter your name"
+                  value={profileName}
+                  onChange={(e) => setProfileName(e.target.value)}
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  Mobile Number *
+                </label>
+                <input
+                  type="tel"
+                  required
+                  placeholder="+91 98290-XXXXX"
+                  value={profilePhone}
+                  onChange={(e) => setProfilePhone(e.target.value)}
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  Email Address *
+                </label>
+                <input
+                  type="email"
+                  required
+                  value={profileEmail}
+                  onChange={(e) => setProfileEmail(e.target.value)}
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  New Password (leave blank to keep current)
+                </label>
+                <input
+                  type="password"
+                  minLength={6}
+                  placeholder="Min 6 characters"
+                  value={profilePassword}
+                  onChange={(e) => setProfilePassword(e.target.value)}
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                />
+              </div>
+              <div className="flex justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setProfileModalOpen(false)}
+                  className="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={savingProfile}
+                  className="px-5 py-2 rounded-xl bg-[#0F5132] hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer disabled:opacity-50"
+                >
+                  {savingProfile ? "Saving..." : "Save Profile"}
+                </button>
+              </div>
+            </form>
           </div>
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
-              My Mobile Number
-            </label>
-            <input
-              type="tel"
-              required
-              placeholder="+91 98290-XXXXX"
-              value={profilePhone}
-              onChange={(e) => setProfilePhone(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
-            />
-          </div>
-          <div className="text-xs text-slate-500">
-            Email: <strong className="text-slate-800">{userEmail}</strong>
-          </div>
-          <button
-            type="submit"
-            disabled={savingProfile}
-            className="px-4 py-2.5 rounded-xl bg-[#0F5132] hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer disabled:opacity-50"
-          >
-            {savingProfile ? "Saving..." : "Save Profile"}
-          </button>
-        </form>
+        </div>
       )}
 
       {role === "buyer" && (
