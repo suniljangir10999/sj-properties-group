@@ -166,6 +166,7 @@ export function MarketplaceApp({ initialData }: MarketplaceAppProps) {
     if (supabase) await supabase.auth.signOut();
     setUserEmail(null);
     setUserRole(null);
+    setActiveTab("home");
     showToast("Signed out successfully", "info");
   };
 
