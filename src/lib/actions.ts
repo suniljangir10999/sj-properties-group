@@ -455,3 +455,39 @@ export async function signInUserAction(payload: {
     role: (data.role as "buyer" | "seller" | "admin") || "buyer",
   };
 }
+
+export async function getUserProfileAction(email: string) {
+  const supabase = await createServerSupabaseClient();
+  if (!supabase) return { fullName: "", phone: "" };
+
+  const { data } = await supabase
+    .from("app_users")
+    .select("full_name, phone")
+    .eq("email", email.trim().toLowerCase())
+    .maybeSingle();
+
+  return {
+    fullName: data?.full_name || "",
+    phone: data?.phone || "",
+  };
+}
+
+export async function updateUserProfileAction(payload: {
+  email: string;
+  fullName: string;
+  phone: string;
+}) {
+  const supabase = await createServerSupabaseClient();
+  if (!supabase) return { ok: true };
+
+  const { error } = await supabase
+    .from("app_users")
+    .update({
+      full_name: payload.fullName.trim(),
+      phone: payload.phone.trim(),
+    })
+    .eq("email", payload.email.trim().toLowerCase());
+
+  if (error) return { ok: false, error: error.message };
+  return { ok: true };
+}
