@@ -45,6 +45,7 @@ import {
   LOCATION_HIERARCHY,
   PROPERTY_CATEGORIES,
   AREA_UNITS,
+  ADMIN_CONTACT_PHONE,
   formatINR,
   type Property,
   type PropertyCategoryId,
@@ -1318,7 +1319,7 @@ function PropertyCard({
             Details
           </button>
           <a
-            href={`tel:${property.sellerPhone}`}
+            href={`tel:${ADMIN_CONTACT_PHONE}`}
             className="px-2.5 py-2 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-[#0F5132] text-xs font-bold flex items-center gap-1 transition"
           >
             <Phone className="w-3.5 h-3.5" />
@@ -3515,7 +3516,7 @@ function PropertyDetailModal({
 
             <div className="flex flex-wrap items-center gap-2">
               <a
-                href={`tel:${property.sellerPhone}`}
+                href={`tel:${ADMIN_CONTACT_PHONE}`}
                 className="px-4 py-3 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-[#0F5132] font-bold text-sm flex items-center gap-1.5 transition"
               >
                 <Phone className="w-4 h-4" />

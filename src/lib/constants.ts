@@ -287,6 +287,8 @@ export const PROPERTY_CATEGORIES: Record<
 
 export const AREA_UNITS = ["Bigha", "Acre", "Hectare", "Gaj", "Sq.ft."];
 
+export const ADMIN_CONTACT_PHONE = "+919829000000";
+
 export function formatINR(amount: number | string | undefined | null): string {
   if (!amount || isNaN(Number(amount))) return "₹ 0";
   const num = Number(amount);
