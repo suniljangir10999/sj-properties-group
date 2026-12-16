@@ -593,17 +593,6 @@ export function MarketplaceApp({ initialData }: MarketplaceAppProps) {
         {activeTab === "post" && (
           <PostPropertyWizard
             userEmail={userEmail}
-            onEmailUpdated={(newEmail: string) => {
-              setUserEmail(newEmail);
-              try {
-                const saved = localStorage.getItem("sj_user");
-                const parsed = saved ? JSON.parse(saved) : {};
-                localStorage.setItem(
-                  "sj_user",
-                  JSON.stringify({ ...parsed, email: newEmail })
-                );
-              } catch {}
-            }}
             onAutoLogin={(email) => {
               setUserEmail(email);
               setUserRole("seller");
